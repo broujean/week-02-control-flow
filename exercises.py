@@ -15,8 +15,19 @@ def grade_letter(score):
 
     Example: grade_letter(85) -> "B"
     """
-    # TODO
-    raise NotImplementedError
+    if score < 0 or score > 100:
+        raise ValueError("Invalid score")
+    elif score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
+
 
 
 def check_guess(secret, guess):
@@ -27,8 +38,12 @@ def check_guess(secret, guess):
 
     Example: check_guess(50, 30) -> "too low"
     """
-    # TODO
-    raise NotImplementedError
+    if guess < secret:
+        return "too low"
+    elif guess > secret:
+        return "too high"
+    else:
+        return "correct"
 
 
 def fizzbuzz(n):
@@ -40,8 +55,18 @@ def fizzbuzz(n):
 
     Example: fizzbuzz(5) -> ["1", "2", "Fizz", "4", "Buzz"]
     """
-    # TODO
-    raise NotImplementedError
+    my_list = []
+    for num in range(1, n + 1):
+        if num % 15 == 0:
+             my_list.append("FizzBuzz")
+        elif num % 3 == 0:
+             my_list.append("Fizz") 
+        elif num % 5 == 0:
+             my_list.append("Buzz")
+        else:
+             my_list.append(str(num))
+    return my_list
+
 
 
 def multiplication_table(n, upto=10):
@@ -49,5 +74,9 @@ def multiplication_table(n, upto=10):
 
     Example: multiplication_table(3, upto=4) -> [3, 6, 9, 12]
     """
-    # TODO
-    raise NotImplementedError
+    result = []
+    for number in range(1, upto + 1):
+        result.append(n * number)
+
+    return result
+
